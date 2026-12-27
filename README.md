@@ -1,5 +1,7 @@
 # SchemaGuard
 
+[Live browser demo](https://rohantraining.github.io/SchemaGuard/) · [Runnable JAR release](https://github.com/rohantraining/SchemaGuard/releases/tag/v0.1.0)
+
 A PostgreSQL migration compatibility workbench for reviewing schema changes and their declared downstream consumers.
 
 ## Run locally
@@ -96,3 +98,5 @@ Generate the draft evidence pack from the repository root.
 
 The script includes the evidence log, Markdown files in docs/evidence-sessions and available Git history. It cannot retrieve full Codex chats or usage telemetry. Add actual session exports or copied transcripts and available model, effort and token metadata before generating the final file.
 
+
+To render the draft as a PDF, install the optional reportlab Python package and run `python scripts/build_evidence_pdf.py`. The output is `output/pdf/SchemaGuard-Codex-Evidence.pdf`. Confirm the submission form accepts PDF.

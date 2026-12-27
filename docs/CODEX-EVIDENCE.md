@@ -46,3 +46,7 @@ PostgreSQL integration has not yet been verified against a running database. Exa
 
 Codex added a database-backed storage status check, on-demand status display and a limited SELECT projection importer. The importer does not execute queries and does not infer WHERE references. Codex ran 12 backend tests and the frontend production build successfully. The local Git repository was initialized. The public repository and release remain pending. Actual model, effort and token metadata were unavailable.
 
+
+## Session 4 - Publication
+
+The public repository was pushed, PR #1 merged after passing checks, and a functional @codex review request was posted. A response from the review bot was not verified. The Pages demo deployed successfully and was tested in the browser. The v0.1.0 pre-release contains the runnable Spring Boot JAR. See the session 4 notes for links and verification.

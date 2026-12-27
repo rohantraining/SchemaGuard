@@ -1,9 +1,10 @@
 # Competition submission checklist
 
 - Project title — SchemaGuard: PostgreSQL Migration Impact Workbench
-- GitHub repository link — pending public repository creation and push
+- GitHub repository link — https://github.com/rohantraining/SchemaGuard
 - Codex evidence pack file — generate the final Markdown pack, confirm the form accepts the format, and keep it below 10 MB
-- Live project URL or runnable release link — pending deployment or a downloadable release with setup instructions
+- Live project URL — https://rohantraining.github.io/SchemaGuard/ (browser-only demo)
+- Runnable release — https://github.com/rohantraining/SchemaGuard/releases/tag/v0.1.0 (Spring Boot JAR)
 
 ## Before submitting
 
