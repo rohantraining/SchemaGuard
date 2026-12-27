@@ -74,6 +74,8 @@ java -jar backend/target/schemaguard-0.1.0.jar
 
 Open http://localhost:8080 for the combined application.
 
+GitHub Actions also provides a manually triggered Build runnable release workflow. It builds and tests the combined JAR and uploads it as a workflow artifact. For the competition, attach the JAR to a GitHub Release and use the release link in the form.
+
 ## Competition submission
 
 Prepare a public GitHub repository with commit history, AGENTS.md and tests, a Codex evidence pack under 10 MB, and a live URL or runnable release link with setup instructions. See [roadmap](docs/ROADMAP.md), [evidence log](docs/CODEX-EVIDENCE.md) and [submission checklist](docs/SUBMISSION.md).
