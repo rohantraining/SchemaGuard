@@ -74,6 +74,14 @@ java -jar backend/target/schemaguard-0.1.0.jar
 
 Open http://localhost:8080 for the combined application.
 
+## GitHub Pages demo
+
+The Pages workflow publishes a browser-only demonstration of the workbench. It performs analysis in JavaScript and stores report history in the current browser. Spring Boot and PostgreSQL require the local or runnable JAR deployment described above.
+
+In the repository, open Settings → Pages → Build and deployment → Source and select GitHub Actions. The Publish GitHub Pages demo workflow runs on pushes to main or can be started manually from Actions. The deployment URL appears in the workflow result and under Pages settings.
+
+To build the demo locally in PowerShell, set `$env:VITE_STANDALONE = "true"` before `npm --prefix frontend run build`. Run `npm --prefix frontend test` to check the browser analyzer. Clear the variable before building the full JAR.
+
 GitHub Actions also provides a manually triggered Build runnable release workflow. It builds and tests the combined JAR and uploads it as a workflow artifact. For the competition, attach the JAR to a GitHub Release and use the release link in the form.
 
 ## Competition submission
