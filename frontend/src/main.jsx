@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { request, standalone } from './api.js';
 import './style.css';
 
 const examples = {
@@ -63,20 +64,20 @@ function App() {
   const [importMessage, setImportMessage] = useState('');
 
   async function refreshHistory() {
-    const res = await fetch('/api/reports');
+    const res = await request('/api/reports');
     if (!res.ok) throw new Error('Report history is unavailable.');
     setHistory(await res.json());
   }
   useEffect(() => {
     refreshHistory().catch(e => setError(e.message));
-    fetch('/api/workspace').then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    request('/api/workspace').then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(data => setStorage(data.storage)).catch(() => setStorage('Unavailable'));
   }, []);
 
   async function importQuery() {
     setImportMessage('');
     try {
-      const res = await fetch('/api/dependencies/extract', { method: 'POST',
+      const res = await request('/api/dependencies/extract', { method: 'POST',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, consumer }) });
       if (!res.ok) throw new Error('Use a single SELECT with explicit columns and a consumer name.');
       const result = await res.json();
@@ -103,7 +104,7 @@ function App() {
   async function analyze() {
     setError(''); setReport(null); setBusy(true);
     try {
-      const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const res = await request('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sql, dependencies: deps }) });
       if (!res.ok) throw new Error('Analysis failed (' + res.status + '). Check the SQL, dependency fields and backend.');
       setReport(await res.json());
@@ -122,6 +123,7 @@ function App() {
         <button className={tab === 'history' || tab === 'report' ? 'active' : 'navbtn'} onClick={() => { setTab('history'); setError(''); refreshHistory().catch(e => setError(e.message)); }}>Report history</button>
       </nav></header>
     <main>
+      {standalone && <p className="warning">GitHub Pages demo · Analysis runs in your browser. History stays in this browser. The full Spring Boot and PostgreSQL application is available from the repository.</p>}
       {tab === 'workbench' ? <>
         <div className="intro"><div className="eyebrow">POSTGRESQL WORKBENCH</div><h1>Migration analysis</h1>
           <p>Assess schema changes, trace consumer impact and plan a staged rollout.</p>
